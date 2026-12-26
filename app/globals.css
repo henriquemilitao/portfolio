@@ -1,26 +1,92 @@
-@import "tailwindcss";
-
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Azul "sonic blue", cor clássica de baixo elétrico, com tinta e o níquel das cordas. */
+  --sonico: #a9cfe2;
+  --tinta: #10202b;
+  --tinta-suave: #475b69;
+  --azul: #17455f;
+  --niquel: #c6d0d7;
+  --gelo: #f1f5f8;
+
+  /* Cresce com a tela até caber em três linhas no celular e no tablet, e em duas no computador. */
+  --t-gigante: min(10.2vw, 4.6rem);
+  --t-titulo: clamp(1.9rem, 1.35rem + 2.1vw, 3.25rem);
+  --t-sub: clamp(1.15rem, 1.05rem + 0.45vw, 1.45rem);
+
+  --altura-do-cabecalho: 76px;
+  --margem: clamp(20px, 4.6vw, 72px);
+  --respiro: clamp(64px, 8vw, 128px);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@media (min-width: 1000px) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --t-gigante: clamp(3.8rem, 6.3vw, 7rem);
   }
 }
 
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  margin: 0;
+  background: #fff;
+  color: var(--tinta);
+  font-family: var(--fonte), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+
+:focus-visible {
+  outline: 3px solid currentcolor;
+  outline-offset: 3px;
+}
+
+.titulo {
+  font-size: var(--t-titulo);
+  font-weight: 780;
+  font-stretch: 120%;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.pular {
+  position: fixed;
+  z-index: 10;
+  top: 8px;
+  left: 8px;
+  padding: 12px 18px;
+  background: var(--tinta);
+  color: #fff;
+  translate: 0 -200%;
+}
+
+.pular:focus {
+  translate: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

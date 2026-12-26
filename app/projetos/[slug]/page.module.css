@@ -1,0 +1,206 @@
+.capa {
+  padding-top: var(--altura-do-cabecalho);
+  background: var(--fundo);
+  color: var(--texto);
+}
+
+.apresentacao {
+  padding: clamp(28px, 5vw, 72px) var(--margem) clamp(36px, 5vw, 64px);
+}
+
+.nome {
+  font-size: clamp(2.6rem, 1rem + 7.4vw, 8rem);
+  font-weight: 780;
+  font-stretch: 122%;
+  letter-spacing: -0.04em;
+  line-height: 0.95;
+  overflow-wrap: anywhere;
+}
+
+.resumo {
+  max-width: 40ch;
+  margin-top: 24px;
+  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
+  line-height: 1.3;
+  text-wrap: pretty;
+}
+
+.ficha {
+  display: grid;
+  gap: 20px 32px;
+  margin: clamp(32px, 4vw, 56px) 0 0;
+}
+
+.ficha dt {
+  color: var(--apoio);
+}
+
+.ficha dd {
+  max-width: 28ch;
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+.ficha a {
+  color: inherit;
+  text-underline-offset: 0.25em;
+}
+
+.vitrine {
+  height: clamp(360px, 58vw, 860px);
+}
+
+.historia {
+  display: grid;
+  gap: 40px clamp(28px, 4vw, 64px);
+  padding: var(--respiro) var(--margem);
+}
+
+.historia h2 {
+  font-size: 1.4rem;
+  font-weight: 720;
+  font-stretch: 114%;
+  letter-spacing: -0.015em;
+}
+
+.historia p {
+  max-width: 52ch;
+  margin-top: 12px;
+  font-size: 1.125rem;
+}
+
+.decisoes {
+  display: grid;
+  gap: 36px clamp(24px, 4vw, 64px);
+  padding: var(--respiro) var(--margem);
+  background: var(--gelo);
+}
+
+.stack {
+  max-width: 32ch;
+  margin-top: 20px;
+  color: var(--tinta-suave);
+}
+
+.decisoes ul {
+  display: grid;
+  gap: 0 clamp(24px, 3vw, 48px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.decisoes li {
+  padding: 24px 0 32px;
+  border-top: 1px solid var(--niquel);
+}
+
+.decisoes h3 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-stretch: 110%;
+  letter-spacing: -0.012em;
+  line-height: 1.3;
+}
+
+.decisoes li p {
+  max-width: 48ch;
+  margin-top: 8px;
+}
+
+.telas {
+  padding: var(--respiro) var(--margem) 0;
+}
+
+.linha {
+  display: grid;
+  gap: 40px clamp(20px, 3vw, 48px);
+  margin-top: clamp(28px, 4vw, 56px);
+}
+
+.linha figure {
+  margin: 0;
+}
+
+.linha figcaption {
+  max-width: 44ch;
+  margin-top: 14px;
+  color: var(--tinta-suave);
+}
+
+.linha .celular {
+  width: 72%;
+}
+
+.aviso {
+  padding: clamp(40px, 5vw, 64px) var(--margem) var(--respiro);
+  color: var(--tinta-suave);
+}
+
+.proximo {
+  display: grid;
+  gap: 6px;
+  padding: clamp(44px, 6vw, 88px) var(--margem);
+  background: var(--fundo);
+  color: var(--texto);
+  text-decoration: none;
+}
+
+.proximo strong {
+  font-size: var(--t-gigante);
+  font-weight: 780;
+  font-stretch: 122%;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.proximo:hover strong {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.12em;
+}
+
+@media (min-width: 620px) {
+  .ficha {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Cada tela cresce conforme a proporção dela, e assim as duas ficam com a mesma altura. */
+@media (min-width: 760px) {
+  .linha {
+    display: flex;
+  }
+
+  .linha figure,
+  .linha .celular {
+    flex: var(--proporcao) 1 0;
+    width: auto;
+    min-width: 0;
+  }
+}
+
+@media (min-width: 1000px) {
+  .ficha {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .historia {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .decisoes {
+    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  }
+
+  .decisoes ul {
+    grid-template-columns: repeat(2, 1fr);
+    align-content: start;
+  }
+
+  .lateral {
+    position: sticky;
+    top: 40px;
+    align-self: start;
+  }
+}

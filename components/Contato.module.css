@@ -1,0 +1,76 @@
+.contato {
+  padding: clamp(72px, 9vw, 136px) var(--margem) clamp(40px, 5vw, 64px);
+  background: var(--tinta);
+  color: #fff;
+}
+
+.titulo {
+  font-size: var(--t-gigante);
+  font-weight: 780;
+  font-stretch: 122%;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.chamada {
+  max-width: 38ch;
+  margin-top: 22px;
+  color: var(--sonico);
+  font-size: var(--t-sub);
+  line-height: 1.4;
+}
+
+.email {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 10px 28px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.email a {
+  font-size: clamp(1.15rem, 0.8rem + 1.7vw, 2.1rem);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  overflow-wrap: anywhere;
+}
+
+.email a,
+.links a {
+  color: inherit;
+  text-decoration-color: rgb(169 207 226 / 0.5);
+  text-underline-offset: 0.25em;
+}
+
+.email a:hover,
+.links a:hover {
+  text-decoration-color: currentcolor;
+}
+
+.copiar {
+  padding: 9px 16px;
+  border: 1px solid rgb(169 207 226 / 0.5);
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+
+.copiar:hover {
+  border-color: var(--sonico);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin: clamp(48px, 6vw, 88px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.links a {
+  display: block;
+  padding: 8px 0;
+}

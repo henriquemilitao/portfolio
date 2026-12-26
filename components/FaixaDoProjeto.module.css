@@ -1,0 +1,107 @@
+.faixa {
+  position: relative;
+  display: grid;
+  background: var(--fundo);
+  color: var(--texto);
+  overflow: hidden;
+}
+
+.texto {
+  padding: clamp(44px, 6vw, 88px) var(--margem) clamp(32px, 4vw, 56px);
+}
+
+.nome {
+  font-size: var(--t-titulo);
+  font-weight: 780;
+  font-stretch: 120%;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.resumo {
+  max-width: 30ch;
+  margin-top: 20px;
+  font-size: var(--t-sub);
+  line-height: 1.35;
+  text-wrap: pretty;
+}
+
+.situacao {
+  max-width: 34ch;
+  margin-top: 24px;
+  font-weight: 650;
+}
+
+.stack {
+  max-width: 40ch;
+  margin-top: 8px;
+  color: var(--apoio);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 32px;
+}
+
+.principal {
+  padding: 13px 20px;
+  border-radius: 4px;
+  background: var(--texto);
+  color: var(--fundo);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+/* Estica o link para a faixa inteira ser clicável. Os links externos ficam por cima. */
+.principal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.faixa:hover .principal {
+  background: var(--apoio);
+}
+
+.externo {
+  position: relative;
+  z-index: 1;
+  padding: 10px 0;
+  color: inherit;
+  font-weight: 500;
+  text-underline-offset: 0.25em;
+}
+
+.vitrine {
+  height: clamp(340px, 78vw, 640px);
+}
+
+/* No iPad em pé, as duas faixas de baixo já ficam lado a lado. */
+@media (min-width: 760px) {
+  .meia .nome {
+    font-size: clamp(1.9rem, 4vw, 3.25rem);
+  }
+
+  .meia .vitrine {
+    height: clamp(300px, 37vw, 520px);
+  }
+}
+
+@media (min-width: 960px) {
+  .larga {
+    grid-template-columns: minmax(400px, 34fr) 66fr;
+    min-height: clamp(560px, 47vw, 720px);
+  }
+
+  .larga .texto {
+    align-self: center;
+    padding-block: 64px;
+  }
+
+  .larga .vitrine {
+    height: auto;
+  }
+}

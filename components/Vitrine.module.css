@@ -1,0 +1,104 @@
+.vitrine {
+  position: relative;
+  overflow: hidden;
+  min-height: inherit;
+}
+
+.tela {
+  position: absolute;
+}
+
+/* Celular e tablet em pé. As telas passam da borda de propósito. */
+.tablet-e-celular .tela:nth-child(1) {
+  top: 2%;
+  left: 24%;
+  width: 128%;
+}
+
+.tablet-e-celular .tela:nth-child(2) {
+  top: 14%;
+  left: var(--margem);
+  width: 37%;
+}
+
+.celulares .tela {
+  width: 43%;
+}
+
+.celulares .tela:nth-child(1) {
+  top: 2%;
+  left: var(--margem);
+}
+
+.celulares .tela:nth-child(2) {
+  top: 14%;
+  left: calc(var(--margem) + 47%);
+}
+
+.celulares .tela:nth-child(3) {
+  top: 26%;
+  left: calc(var(--margem) + 94%);
+}
+
+.computador .tela {
+  top: 4%;
+  left: var(--margem);
+  width: 150%;
+}
+
+@media (min-width: 760px) {
+  .computador .tela {
+    width: 122%;
+  }
+}
+
+@media (min-width: 960px) {
+  /* iPad ao lado do leito, celular no bolso. */
+  .tablet-e-celular .tela:nth-child(1) {
+    top: 11%;
+    left: 13%;
+    width: 104%;
+  }
+
+  .tablet-e-celular .tela:nth-child(2) {
+    top: auto;
+    bottom: -7%;
+    left: 2%;
+    width: 25%;
+  }
+
+  .celulares:not(.faixa-meia) .tela {
+    width: 28.5%;
+  }
+
+  .celulares:not(.faixa-meia) .tela:nth-child(1) {
+    top: 9%;
+    left: 3%;
+  }
+
+  .celulares:not(.faixa-meia) .tela:nth-child(2) {
+    top: 19%;
+    left: 35%;
+  }
+
+  .celulares:not(.faixa-meia) .tela:nth-child(3) {
+    top: 29%;
+    left: 67%;
+  }
+
+  .capa.celulares .tela:nth-child(1) {
+    left: var(--margem);
+  }
+
+  .capa.celulares .tela:nth-child(2) {
+    left: 35.75%;
+  }
+
+  .capa.celulares .tela:nth-child(3) {
+    left: calc(71.5% - var(--margem));
+  }
+
+  .capa.computador .tela {
+    width: calc(100% - 2 * var(--margem));
+  }
+}

@@ -1,0 +1,77 @@
+.secao {
+  padding: var(--respiro) var(--margem);
+  background: var(--gelo);
+}
+
+.lista {
+  display: grid;
+  gap: 44px clamp(20px, 2.2vw, 32px);
+  margin: clamp(28px, 4vw, 48px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+.imagem {
+  width: 100%;
+  height: auto;
+  border-radius: 6px;
+}
+
+.nome {
+  margin: 20px 0 6px;
+  font-size: 1.25rem;
+  font-weight: 700;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+
+.stack {
+  margin-top: 8px;
+  color: var(--tinta-suave);
+}
+
+.link {
+  align-self: flex-start;
+  margin-top: auto;
+  padding: 14px 0 6px;
+  color: var(--azul);
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}
+
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.item:hover .link {
+  text-decoration-thickness: 2px;
+}
+
+.extra {
+  margin-top: 48px;
+}
+
+.extra a {
+  color: var(--azul);
+  text-underline-offset: 0.25em;
+}
+
+@media (min-width: 620px) {
+  .lista {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 1100px) {
+  .lista {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
