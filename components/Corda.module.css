@@ -1,0 +1,29 @@
+.corda {
+  flex: none;
+  display: block;
+  width: 100%;
+  fill: none;
+  pointer-events: none;
+}
+
+.sombra {
+  stroke: rgb(16 32 43 / 0.16);
+}
+
+.rastro {
+  stroke: rgb(86 101 112 / 0.32);
+}
+
+.nucleo {
+  stroke: #82909a;
+}
+
+/* Traços curtos ao longo da linha: é assim que se vê o fio enrolado de uma corda de baixo. */
+.enrolamento {
+  stroke: #e3e9ed;
+  stroke-dasharray: 1.5 1.3;
+}
+
+.brilho {
+  stroke: rgb(255 255 255 / 0.85);
+}

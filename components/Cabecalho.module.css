@@ -1,0 +1,59 @@
+.cabecalho {
+  position: absolute;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: var(--altura-do-cabecalho);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 var(--margem);
+}
+
+.nome {
+  color: inherit;
+  font-size: 1.125rem;
+  font-weight: 750;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.menu {
+  display: flex;
+  gap: clamp(16px, 2.4vw, 34px);
+}
+
+.menu a {
+  padding: 8px 0;
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+
+@media (max-width: 640px) {
+  .menu .larga {
+    display: none;
+  }
+}
+
+@media (max-width: 350px) {
+  .cabecalho {
+    gap: 12px;
+  }
+
+  .nome {
+    font-size: 1rem;
+  }
+
+  .menu {
+    gap: 12px;
+    font-size: 0.95rem;
+  }
+}

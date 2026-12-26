@@ -1,0 +1,25 @@
+.texto {
+  display: grid;
+  gap: 20px;
+  align-content: center;
+  justify-items: start;
+  min-height: 80svh;
+  padding: calc(var(--altura-do-cabecalho) + 32px) var(--margem) 96px;
+  background: var(--sonico);
+  font-size: var(--t-sub);
+}
+
+.texto h1 {
+  max-width: 14ch;
+  font-size: var(--t-gigante);
+  font-weight: 780;
+  font-stretch: 122%;
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+
+.texto a {
+  color: inherit;
+  font-weight: 600;
+  text-underline-offset: 0.25em;
+}

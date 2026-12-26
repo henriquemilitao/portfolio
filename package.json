@@ -1,28 +1,33 @@
 {
   "name": "portfolio",
-  "version": "0.1.0",
+  "version": "2.0.0",
   "private": true,
+  "type": "module",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "tipos": "tsc --noEmit",
+    "test": "node --test \"testes/**/*.test.ts\"",
+    "formatar": "prettier --write .",
+    "verificar": "prettier --check . && npm run lint && npm run tipos && npm test"
   },
   "dependencies": {
-    "framer-motion": "^12.26.2",
-    "lucide-react": "^0.562.0",
-    "next": "16.1.2",
-    "react": "19.2.3",
-    "react-dom": "19.2.3"
+    "next": "16.5.3",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
   },
   "devDependencies": {
-    "@tailwindcss/postcss": "^4",
-    "@types/node": "^20",
+    "@types/node": "^22",
     "@types/react": "^19",
     "@types/react-dom": "^19",
     "eslint": "^9",
-    "eslint-config-next": "16.1.2",
-    "tailwindcss": "^4",
-    "typescript": "^5"
+    "eslint-config-next": "16.5.3",
+    "prettier": "^3.10.3",
+    "typescript": "~6.0.3"
+  },
+  "engines": {
+    "node": ">=22.18"
   }
 }

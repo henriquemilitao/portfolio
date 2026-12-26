@@ -1,0 +1,27 @@
+.aparelho {
+  container-type: inline-size;
+}
+
+.imagem {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* As medidas acompanham a largura do aparelho (cqw), então a proporção é a mesma em qualquer tamanho. */
+.celular .imagem {
+  border: 2.8cqw solid #0b1318;
+  border-radius: 12.5cqw;
+  background: #0b1318;
+}
+
+.tablet .imagem {
+  border: 1.7cqw solid #0b1318;
+  border-radius: 3.6cqw;
+  background: #0b1318;
+}
+
+.computador .imagem {
+  border-radius: 10px;
+  box-shadow: 0 0 0 1px rgb(16 32 43 / 0.12);
+}

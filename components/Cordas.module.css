@@ -1,0 +1,84 @@
+.braco {
+  position: relative;
+}
+
+.lista {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.linha {
+  --centro: 13px;
+  position: relative;
+  display: grid;
+  align-items: end;
+  height: clamp(68px, 8.6svh, 92px);
+  padding: 0 var(--margem);
+  color: inherit;
+  text-decoration: none;
+}
+
+/* O nome fica apoiado na corda dele. */
+.rotulo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: calc(var(--centro) + var(--espessura) / 2 + 7px);
+}
+
+.nome {
+  font-size: clamp(1.3rem, 1.05rem + 1.1vw, 2rem);
+  font-weight: 750;
+  font-stretch: 118%;
+  letter-spacing: -0.015em;
+  line-height: 1.1;
+}
+
+.detalhe {
+  font-size: 1rem;
+  font-weight: 500;
+  text-align: right;
+}
+
+.linha:hover .nome,
+.linha:focus-visible .nome {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+
+.linha:focus-visible {
+  outline-offset: -4px;
+}
+
+/* Altura zero: a corda fica centrada neste ponto e vibra por cima do que está em volta. */
+.corda {
+  position: absolute;
+  inset: auto 0 var(--centro);
+  display: flex;
+  align-items: center;
+  height: 0;
+}
+
+.som {
+  position: absolute;
+  right: var(--margem);
+  bottom: 100%;
+  margin-bottom: clamp(16px, 3.2svh, 40px);
+  padding: 14px 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: 0.95rem;
+  text-decoration: underline;
+  text-decoration-color: rgb(16 32 43 / 0.4);
+  text-underline-offset: 0.25em;
+  cursor: pointer;
+}
+
+.som:hover {
+  text-decoration-color: currentcolor;
+}
