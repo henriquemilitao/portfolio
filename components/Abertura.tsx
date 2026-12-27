@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { perfil } from "@/content/perfil";
-import retrato from "@/public/retrato.webp";
 import estilos from "./Abertura.module.css";
 
 /** Primeira tela: o nome atravessa a página por trás do retrato. */
@@ -14,8 +13,10 @@ export function Abertura() {
           <span>{nome}</span> <span>{sobrenome}</span>
         </h1>
         <Image
-          src={retrato}
+          src="/retrato.webp"
           alt="Henrique Militão, sorrindo, de camisa azul-clara"
+          width={1512}
+          height={1387}
           sizes="(min-width: 1024px) 56vw, 105vw"
           quality={88}
           preload
