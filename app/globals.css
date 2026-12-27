@@ -1,26 +1,24 @@
 :root {
-  /* Azul "sonic blue", cor clássica de baixo elétrico, com tinta e o níquel das cordas. */
-  --sonico: #a9cfe2;
-  --tinta: #10202b;
-  --tinta-suave: #475b69;
-  --azul: #17455f;
-  --niquel: #c6d0d7;
-  --gelo: #f1f5f8;
+  /* As cores do site saem do retrato: o cinza do estúdio, o azul da camisa e o castanho do cabelo. */
+  --estudio-luz: #f3f3f6;
+  --estudio: #dedfe5;
+  --estudio-sombra: #c3c5ce;
+  --camisa: #bccbef;
+  --tinta: #1c1512;
+  --tinta-suave: #5d5653;
+  --linha: #d7d8de;
 
-  /* Cresce com a tela até caber em três linhas no celular e no tablet, e em duas no computador. */
-  --t-gigante: min(10.2vw, 4.6rem);
-  --t-titulo: clamp(1.9rem, 1.35rem + 2.1vw, 3.25rem);
-  --t-sub: clamp(1.15rem, 1.05rem + 0.45vw, 1.45rem);
+  /* Entre 390 e 1720 px a margem acompanha a tela. Depois disso, o conteúdo para de crescer. */
+  --margem: max(clamp(20px, 3.4vw, 56px), (100vw - 1720px) / 2);
+  --respiro: clamp(76px, 9.5vw, 160px);
+  --vao: clamp(16px, 2.2vw, 36px);
 
-  --altura-do-cabecalho: 76px;
-  --margem: clamp(20px, 4.6vw, 72px);
-  --respiro: clamp(64px, 8vw, 128px);
-}
+  --t-chamada: clamp(2.1rem, 1.15rem + 3.6vw, 4.25rem);
+  --t-titulo: clamp(1.75rem, 1.35rem + 1.5vw, 2.6rem);
+  --t-nome: clamp(1.5rem, 1.3rem + 0.7vw, 1.95rem);
+  --t-sub: clamp(1.125rem, 1.05rem + 0.35vw, 1.35rem);
 
-@media (min-width: 1000px) {
-  :root {
-    --t-gigante: clamp(3.8rem, 6.3vw, 7rem);
-  }
+  --altura-do-cabecalho: clamp(64px, 6vw, 88px);
 }
 
 *,
@@ -40,7 +38,7 @@ body {
   color: var(--tinta);
   font-family: var(--fonte), system-ui, sans-serif;
   font-size: 1.0625rem;
-  line-height: 1.55;
+  line-height: 1.5;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -54,20 +52,24 @@ p {
 h1,
 h2,
 h3 {
+  font-weight: 600;
   text-wrap: balance;
+}
+
+img {
+  display: block;
+  max-width: 100%;
 }
 
 :focus-visible {
   outline: 3px solid currentcolor;
-  outline-offset: 3px;
+  outline-offset: 4px;
 }
 
 .titulo {
   font-size: var(--t-titulo);
-  font-weight: 780;
-  font-stretch: 120%;
   letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 1.08;
 }
 
 .pular {
@@ -85,8 +87,26 @@ h3 {
   translate: 0;
 }
 
+/* Ao abrir um projeto, a foto dele sai do lugar em que estava e vira a capa da página. */
+::view-transition-group(.foto) {
+  animation-duration: 420ms;
+  animation-timing-function: cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+::view-transition-old(.foto),
+::view-transition-new(.foto) {
+  height: 100%;
+  object-fit: cover;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

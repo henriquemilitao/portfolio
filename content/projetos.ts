@@ -9,64 +9,45 @@ export type Tela = {
 export type Projeto = {
   slug: string;
   nome: string;
-  /** Frase curta que acompanha a corda na página inicial. */
-  corda: string;
   resumo: string;
   situacao: string;
   periodo: string;
   papel: string;
   stack: string[];
   links: { texto: string; url: string }[];
-  /** Cores tiradas da identidade de cada produto. */
-  cores: { fundo: string; texto: string; apoio: string };
-  /** Como as telas de destaque se arrumam na vitrine. */
-  vitrine: "tablet-e-celular" | "celulares" | "computador";
+  /** A foto do projeto: aparelhos com as telas de verdade. Existe em pé e deitada, em public/cenas. */
+  cena: { alt: string; fundo: string };
   problema: string;
   solucao: string;
   resultado: string;
   decisoes: { titulo: string; texto: string }[];
-  destaque: Tela[];
-  /** Cada linha junta uma tela larga e uma de celular, com a mesma altura. */
+  /** Cada linha vira um painel, com as telas lado a lado e da mesma altura. */
   galeria: Tela[][];
 };
 
-const computador = (arquivo: string, alt: string, largura = 2200, altura = 1375): Tela => ({
-  arquivo: `/projetos/${arquivo}.webp`,
-  alt,
-  tipo: "computador",
-  largura,
-  altura,
-});
+const tela =
+  (tipo: Tela["tipo"], largura: number, altura: number) =>
+  (arquivo: string, alt: string): Tela => ({ arquivo: `/telas/${arquivo}.webp`, alt, tipo, largura, altura });
 
-const tablet = (arquivo: string, alt: string, largura: number, altura: number): Tela => ({
-  arquivo: `/projetos/${arquivo}.webp`,
-  alt,
-  tipo: "tablet",
-  largura,
-  altura,
-});
-
-const celular = (arquivo: string, alt: string, largura = 900, altura = 1948): Tela => ({
-  arquivo: `/projetos/${arquivo}.webp`,
-  alt,
-  tipo: "celular",
-  largura,
-  altura,
-});
+const computador = tela("computador", 2200, 1375);
+const tablet = tela("tablet", 2000, 1397);
+const celular = tela("celular", 900, 1948);
+const celularMaior = tela("celular", 900, 1949);
 
 export const projetos: Projeto[] = [
   {
     slug: "wardmed",
     nome: "WardMed",
-    corda: "Usado por médicos",
     resumo: "O médico registra a evolução ao lado do leito e copia o texto pronto no computador do hospital.",
     situacao: "Site no ar, usado por médicos. App Android em análise na Google Play.",
     periodo: "Desde setembro de 2026",
     papel: "Único desenvolvedor, sócio do projeto",
     stack: ["NestJS", "Prisma", "PostgreSQL", "React Native (Expo)", "TypeScript", "Vitest", "Docker", "GitHub Actions"],
     links: [{ texto: "wardmed.com.br", url: "https://wardmed.com.br" }],
-    cores: { fundo: "#052d39", texto: "#ffffff", apoio: "#a9e0cb" },
-    vitrine: "tablet-e-celular",
+    cena: {
+      alt: "WardMed aberto em um notebook, com as evoluções de um paciente, e em um celular, com uma evolução nova",
+      fundo: "#14595f",
+    },
     problema:
       "Todo dia, o médico de enfermaria escreve como está cada paciente: é a evolução. Ele examina ao lado do leito e depois precisa passar tudo para o sistema do hospital, no computador da sala.",
     solucao:
@@ -102,25 +83,20 @@ export const projetos: Projeto[] = [
         texto: "Eles cobrem as regras, a API e os textos gerados, e rodam antes de cada entrega.",
       },
     ],
-    destaque: [
-      tablet("wardmed-paciente", "Tela do paciente no WardMed, com as evoluções à esquerda e o texto do dia à direita", 2200, 1238),
-      celular("wardmed-celular-evolucao", "Nova evolução no celular, com opções para marcar", 924, 1579),
-    ],
     galeria: [
       [
-        tablet("wardmed-censo", "Lista de pacientes internados, com leito, diagnóstico e situação do dia", 2000, 1125),
-        celular("wardmed-celular-censo", "A mesma lista no celular", 924, 1579),
+        computador("wardmed-censo", "Lista de pacientes internados, com leito, diagnóstico e situação do dia"),
+        celular("wardmed-celular-censo", "A mesma lista no celular"),
       ],
       [
-        celular("wardmed-celular-texto", "Texto da evolução pronto para copiar", 924, 1579),
-        tablet("wardmed-nova-evolucao", "Nova evolução no tablet, com as opções e o texto lado a lado", 2000, 1125),
+        celular("wardmed-celular-texto", "Texto da evolução pronto para copiar"),
+        tablet("wardmed-tablet-nova", "Evolução nova no tablet, com as opções e o texto do dia anterior lado a lado"),
       ],
     ],
   },
   {
     slug: "pianissima",
     nome: "Pianíssima",
-    corda: "Na Google Play",
     resumo: "O aluno vê as aulas e paga a mensalidade por Pix. A escola cuida da agenda e das faturas no mesmo lugar.",
     situacao: "App na Google Play e versão web no ar.",
     periodo: "Desde junho de 2026",
@@ -130,8 +106,10 @@ export const projetos: Projeto[] = [
       { texto: "Google Play", url: "https://play.google.com/store/apps/details?id=com.henrique_militao.pianissima" },
       { texto: "Site da escola", url: "https://pianissima.com.br" },
     ],
-    cores: { fundo: "#f1e6d3", texto: "#231d14", apoio: "#7a5521" },
-    vitrine: "celulares",
+    cena: {
+      alt: "App da Pianíssima em celulares, com a próxima aula do aluno, o pagamento por Pix e as faturas",
+      fundo: "#d6984a",
+    },
     problema:
       "Uma escola de música precisa saber, todo dia, quem tem aula, quem faltou e quem pagou. O aluno precisa achar isso sem perguntar.",
     solucao:
@@ -156,30 +134,26 @@ export const projetos: Projeto[] = [
         texto: "A versão web escolhe a API pelo endereço em que foi aberta. Endereço desconhecido cai sempre no ambiente de testes.",
       },
     ],
-    destaque: [
-      celular("pianissima-inicio", "Início do aluno, com a próxima aula e a última anotação do professor"),
-      celular("pianissima-pix", "Pagamento da mensalidade por Pix, com QR Code de exemplo"),
-      celular("pianissima-faturas", "Faturas do aluno, pagas e em aberto"),
-    ],
     galeria: [
       [
         computador("pianissima-agenda", "Agenda da semana no computador, com as aulas de cada professor"),
-        celular("pianissima-aulas", "Próximas aulas do aluno"),
+        celular("pianissima-celular-aulas", "Próximas aulas do aluno"),
       ],
     ],
   },
   {
     slug: "sua-obra",
     nome: "Sua Obra",
-    corda: "Para construtora",
     resumo: "O investidor acompanha cada etapa da obra por fotos. A construtora controla gastos e aportes.",
     situacao: "No ar. Só entra quem a construtora cadastra.",
     periodo: "Janeiro a junho de 2026",
     papel: "Único desenvolvedor",
     stack: ["NestJS", "Prisma", "PostgreSQL", "React", "TypeScript", "AWS S3", "Docker"],
     links: [],
-    cores: { fundo: "#1d49b8", texto: "#ffffff", apoio: "#cfdcff" },
-    vitrine: "computador",
+    cena: {
+      alt: "Sua Obra em um notebook, com o andamento de uma casa em construção, e em um celular, com os gastos da obra",
+      fundo: "#2f55bd",
+    },
     problema: "Quem investe em uma obra quer saber se ela anda e para onde vai o dinheiro, sem depender de foto solta em conversa.",
     solucao:
       "Uma plataforma com as etapas da obra, as fotos de cada avanço e o retorno previsto de cada investidor. A construtora lança os gastos e vê o total por categoria, por semana e por mês.",
@@ -202,30 +176,26 @@ export const projetos: Projeto[] = [
         texto: "O administrador vê tudo. O sócio vê a obra e os gastos. O investidor vê a obra e o próprio investimento.",
       },
     ],
-    destaque: [computador("sua-obra-gastos", "Gastos da obra por categoria e por semana, com o orçamento usado")],
     galeria: [
       [
-        computador("sua-obra-visao-geral", "Visão geral da obra, com o investimento e o cronograma"),
-        celular("sua-obra-celular", "A mesma visão no celular"),
-      ],
-      [
-        celular("sua-obra-celular-gastos", "Gastos da obra no celular"),
-        computador("sua-obra-investidores", "Lista de investidores, com o total combinado e o que falta receber"),
+        computador("sua-obra-gastos", "Gastos da obra por categoria e por semana, com o orçamento usado"),
+        celular("sua-obra-celular", "Visão do investidor no celular, com o retorno previsto"),
       ],
     ],
   },
   {
     slug: "robo-atendente",
     nome: "robo-atendente",
-    corda: "Protótipo com IA",
     resumo: "Tira dúvidas, mostra os horários livres e marca o cliente em uma conversa de WhatsApp.",
     situacao: "Protótipo pronto para teste, ainda sem cliente.",
     periodo: "Dezembro de 2026",
     papel: "Projeto próprio",
     stack: ["NestJS", "Prisma", "PostgreSQL", "TypeScript", "API da Anthropic", "Vitest", "Docker"],
     links: [],
-    cores: { fundo: "#ffc9c0", texto: "#4d0d2a", apoio: "#7a1541" },
-    vitrine: "celulares",
+    cena: {
+      alt: "Conversa em que o robô responde o preço e marca o horário, ao lado da agenda da clínica, na frente de dois balões de fala",
+      fundo: "#e8998b",
+    },
     problema: "Em clínica pequena, quem responde o WhatsApp costuma ser quem está atendendo. A mensagem espera, e o horário fica vago.",
     solucao:
       "Um atendente com IA que conversa, consulta a agenda e marca. Quando não sabe a resposta, chama a equipe em vez de inventar. A clínica acompanha tudo em um painel.",
@@ -248,12 +218,13 @@ export const projetos: Projeto[] = [
         texto: "Saudação tem resposta pronta. A IA só entra quando existe algo para resolver.",
       },
     ],
-    destaque: [
-      celular("robo-conversa", "Conversa de exemplo: a cliente pergunta o preço, escolhe o horário e fica marcada", 900, 1835),
-      celular("robo-agenda", "Agenda do painel da clínica, com os clientes do dia", 900, 1718),
-      celular("robo-site", "Site de apresentação de uma clínica de exemplo, com os serviços e os preços"),
+    galeria: [
+      [
+        celularMaior("robo-conversa", "A cliente pergunta o preço, escolhe o horário e fica marcada"),
+        celularMaior("robo-agenda", "Agenda da clínica, com o que o robô marcou em destaque"),
+        celularMaior("robo-site", "Site de apresentação que sai do mesmo cadastro"),
+      ],
     ],
-    galeria: [],
   },
 ];
 

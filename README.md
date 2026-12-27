@@ -4,7 +4,7 @@
 
 No ar: https://henrique-militao-dev.vercel.app
 
-![Página inicial do portfólio](public/og/inicio.jpg)
+![Página inicial do portfólio](public/compartilhar/inicio.jpg)
 
 Next.js 16, React 19, TypeScript e CSS Modules. Sem biblioteca de interface e sem banco de dados.
 
@@ -20,18 +20,21 @@ npm run verificar   # lint, tipos e testes
 
 ## Onde está
 
-| O quê                                     | Onde                          |
-| ----------------------------------------- | ----------------------------- |
-| Textos, links e projetos                  | `content/`                    |
-| Página inicial e páginas de projeto       | `app/`                        |
-| Peças da tela, cada uma com o próprio CSS | `components/`                 |
-| Desenho e som das cordas                  | `lib/corda.ts` e `lib/som.ts` |
-| Testes                                    | `testes/`                     |
+| O quê                                     | Onde              |
+| ----------------------------------------- | ----------------- |
+| Textos, links e projetos                  | `content/`        |
+| Página inicial e páginas de projeto       | `app/`            |
+| Peças da tela, cada uma com o próprio CSS | `components/`     |
+| Fotos dos projetos, em pé e deitadas      | `public/cenas/`   |
+| Telas dos sistemas, com gente inventada   | `public/telas/`   |
+| Cores, tamanhos de letra e margens        | `app/globals.css` |
+| Testes                                    | `testes/`         |
 
-Projeto novo entra em `content/projetos.ts`: a página, o sitemap e o link de próximo projeto saem dali.
+Projeto novo entra em `content/projetos.ts`, com as duas fotos dele em `public/cenas/`. A página, o sitemap e o link de próximo projeto saem dali.
 
-## As cordas
+## Como foi feito
 
-Cada corda da página inicial é o link de um projeto. A vibração é calculada como a de uma corda presa nas duas pontas, pela soma dos harmônicos, e muda conforme o ponto em que o mouse ou o dedo passa. O som é gerado no navegador, sem arquivo de áudio, e só toca se a pessoa pedir. Quem prefere menos movimento no sistema vê as cordas paradas.
-
-As telas dos projetos usam pessoas e valores inventados.
+- **Cores:** o cinza, o azul e o castanho do site saem do retrato: o fundo do estúdio, a camisa e o cabelo.
+- **Abertura:** o tamanho do nome é calculado a partir do espaço que sobra ao lado do rosto, então ele encosta no cabelo em qualquer tela.
+- **Fotos dos projetos:** são cenas em 3D feitas no Blender, com as telas de verdade dentro dos aparelhos. Cada uma tem um corte para o celular e outro para o computador.
+- **Passagem entre páginas:** a foto do projeto anda da página inicial até a página dele, com o `ViewTransition` do React. Quem prefere menos movimento no sistema vê a troca direta.

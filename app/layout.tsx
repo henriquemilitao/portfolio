@@ -5,10 +5,10 @@ import { Contato } from "@/components/Contato";
 import { perfil } from "@/content/perfil";
 import "./globals.css";
 
-const archivo = localFont({
-  src: "./fontes/archivo.woff2",
-  weight: "100 900",
-  declarations: [{ prop: "font-stretch", value: "62% 125%" }],
+const instrumentSans = localFont({
+  src: "./fontes/instrument-sans.woff2",
+  weight: "400 700",
+  declarations: [{ prop: "font-stretch", value: "75% 100%" }],
   variable: "--fonte",
   display: "swap",
 });
@@ -18,7 +18,7 @@ const titulo = `${perfil.nome}, desenvolvedor back-end e full stack júnior`;
 export const metadata: Metadata = {
   metadataBase: new URL(perfil.site),
   title: { default: titulo, template: `%s | ${perfil.nome}` },
-  description: perfil.resumo,
+  description: `${perfil.resumo} ${perfil.busca}`,
   authors: [{ name: perfil.nome, url: perfil.site }],
   alternates: { canonical: "/" },
   openGraph: {
@@ -27,13 +27,13 @@ export const metadata: Metadata = {
     url: "/",
     siteName: perfil.nome,
     title: titulo,
-    description: perfil.resumo,
-    images: [{ url: "/og/inicio.jpg", width: 1200, height: 630, alt: titulo }],
+    description: `${perfil.resumo} ${perfil.busca}`,
+    images: [{ url: "/compartilhar/inicio.jpg", width: 1200, height: 630, alt: titulo }],
   },
   twitter: { card: "summary_large_image" },
 };
 
-export const viewport: Viewport = { themeColor: "#a9cfe2" };
+export const viewport: Viewport = { themeColor: "#dedfe5" };
 
 const pessoa = {
   "@context": "https://schema.org",
@@ -50,7 +50,7 @@ const pessoa = {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="pt-BR" className={archivo.variable} data-scroll-behavior="smooth">
+    <html lang="pt-BR" className={instrumentSans.variable} data-scroll-behavior="smooth">
       <body>
         <a href="#conteudo" className="pular">
           Pular para o conteúdo

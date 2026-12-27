@@ -1,4 +1,5 @@
 import Image from "next/image";
+import type { CSSProperties } from "react";
 import type { Tela as DadosDaTela } from "@/content/projetos";
 import estilos from "./Tela.module.css";
 
@@ -6,14 +7,14 @@ type Props = {
   tela: DadosDaTela;
   /** Largura ocupada na página, para o navegador baixar o tamanho certo. */
   sizes: string;
-  prioridade?: boolean;
   className?: string;
+  estilo?: CSSProperties;
 };
 
 /** Uma tela de sistema dentro do aparelho em que ela é usada. */
-export function Tela({ tela, sizes, prioridade = false, className = "" }: Props) {
+export function Tela({ tela, sizes, className = "", estilo }: Props) {
   return (
-    <div className={`${estilos.aparelho} ${estilos[tela.tipo]} ${className}`}>
+    <div className={`${estilos.aparelho} ${estilos[tela.tipo]} ${className}`} style={estilo}>
       <Image
         src={tela.arquivo}
         alt={tela.alt}
@@ -21,7 +22,6 @@ export function Tela({ tela, sizes, prioridade = false, className = "" }: Props)
         height={tela.altura}
         sizes={sizes}
         quality={88}
-        preload={prioridade}
         className={estilos.imagem}
       />
     </div>

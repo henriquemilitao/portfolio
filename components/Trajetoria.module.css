@@ -1,11 +1,7 @@
 .secao {
   display: grid;
-  gap: clamp(28px, 4vw, 48px) clamp(24px, 4vw, 64px);
+  gap: clamp(24px, 3vw, 44px) var(--vao);
   padding: var(--respiro) var(--margem) 0;
-}
-
-.secao + .secao {
-  padding-bottom: var(--respiro);
 }
 
 .lista {
@@ -17,37 +13,35 @@
 .item,
 .tecnologia {
   display: grid;
-  gap: 6px 32px;
-  border-top: 1px solid var(--niquel);
+  gap: 4px var(--vao);
+  border-top: 1.5px solid var(--linha);
 }
 
 .item {
-  padding: 26px 0 34px;
+  padding: 22px 0 36px;
 }
 
-.periodo {
+.periodo,
+.onde {
   color: var(--tinta-suave);
 }
 
 .cargo {
-  font-size: 1.3rem;
-  font-weight: 700;
-  font-stretch: 110%;
-  letter-spacing: -0.012em;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
   line-height: 1.25;
-}
-
-.onde {
-  margin-top: 2px;
-  font-weight: 500;
 }
 
 .feitos {
   display: grid;
-  gap: 8px;
-  max-width: 62ch;
-  margin: 14px 0 0;
-  padding-left: 1.1em;
+  gap: 6px;
+  max-width: 40em;
+  margin: 12px 0 0;
+  padding-left: 1.05em;
+}
+
+.feitos li {
+  text-wrap: pretty;
 }
 
 .feitos li::marker {
@@ -55,41 +49,47 @@
 }
 
 .tecnologia {
-  padding: 16px 0;
+  padding: 15px 0;
 }
 
 .tecnologia dt {
-  font-weight: 650;
+  font-weight: 560;
 }
 
 .tecnologia dd {
   margin: 0;
   color: var(--tinta-suave);
+  text-wrap: pretty;
 }
 
 @media (min-width: 700px) {
   .item {
-    grid-template-columns: minmax(0, 13rem) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 7fr);
   }
 
   .periodo {
-    padding-top: 4px;
+    padding-top: 2px;
   }
 
   .tecnologia {
-    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    grid-template-columns: minmax(0, 3fr) minmax(0, 4fr);
   }
 }
 
 @media (min-width: 1100px) {
   .secao {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-    align-items: start;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
   /* O título acompanha a lista enquanto ela passa. */
   .secao > h2 {
     position: sticky;
-    top: 40px;
+    top: 32px;
+    grid-column: span 4;
+    align-self: start;
+  }
+
+  .lista {
+    grid-column: span 8;
   }
 }

@@ -7,12 +7,11 @@ export const perfil = {
   github: "https://github.com/henriquemilitao",
   repositorio: "https://github.com/henriquemilitao/portfolio",
   curriculo: "/Curriculo_Henrique_Militao.pdf",
-  resumo:
-    "Em 2026 coloquei dois produtos no ar: um sistema usado por médicos e o app de uma escola de música. Busco vaga júnior, remota ou em Campo Grande, MS.",
+  resumo: "Em 2026 coloquei dois produtos no ar: um sistema usado por médicos e o app de uma escola de música.",
+  busca: "Busco vaga júnior, remota ou em Campo Grande, MS.",
   sobre: [
     "Moro em Campo Grande, MS, e me formei em Engenharia de Software pela UFMS em dezembro de 2025. Em 2026 trabalhei nos meus próprios projetos, do banco de dados à loja de aplicativos.",
     "Uso o Claude Code no dia a dia. Eu defino o que fazer, testo no computador e no celular, e nada vai para produção sem os testes passarem. Meu inglês é intermediário.",
-    "Também sou professor de música e toco baixo. Por isso a página abre com quatro cordas, uma para cada projeto.",
   ],
 };
 

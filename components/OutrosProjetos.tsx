@@ -16,11 +16,11 @@ export function OutrosProjetos() {
               alt={projeto.imagem.alt}
               width={projeto.imagem.largura}
               height={projeto.imagem.altura}
-              sizes="(min-width: 1100px) 24vw, (min-width: 620px) 46vw, 92vw"
+              sizes="(min-width: 1100px) 23vw, (min-width: 620px) 46vw, 92vw"
               className={estilos.imagem}
             />
             <h3 className={estilos.nome}>{projeto.nome}</h3>
-            <p>{projeto.texto}</p>
+            <p className={estilos.texto}>{projeto.texto}</p>
             <p className={estilos.stack}>
               {projeto.stack}, {projeto.ano}
             </p>
