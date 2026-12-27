@@ -1,206 +1,246 @@
-.capa {
-  padding-top: var(--altura-do-cabecalho);
-  background: var(--fundo);
-  color: var(--texto);
-}
-
-.apresentacao {
-  padding: clamp(28px, 5vw, 72px) var(--margem) clamp(36px, 5vw, 64px);
+.abertura {
+  display: grid;
+  gap: 18px var(--vao);
+  align-items: end;
+  padding: clamp(20px, 3vw, 48px) var(--margem) clamp(28px, 3.4vw, 52px);
 }
 
 .nome {
-  font-size: clamp(2.6rem, 1rem + 7.4vw, 8rem);
-  font-weight: 780;
-  font-stretch: 122%;
-  letter-spacing: -0.04em;
-  line-height: 0.95;
+  font-size: clamp(3rem, 1.4rem + 7.4vw, 9rem);
+  font-stretch: 88%;
+  letter-spacing: -0.05em;
+  line-height: 0.9;
+  margin-left: -0.045em;
   overflow-wrap: anywhere;
 }
 
 .resumo {
-  max-width: 40ch;
-  margin-top: 24px;
-  font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.75rem);
-  line-height: 1.3;
+  max-width: 28em;
+  font-size: var(--t-sub);
+  letter-spacing: -0.01em;
+  line-height: 1.4;
   text-wrap: pretty;
 }
 
 .ficha {
   display: grid;
-  gap: 20px 32px;
-  margin: clamp(32px, 4vw, 56px) 0 0;
+  gap: 20px var(--vao);
+  margin: 0;
+  padding: clamp(28px, 3vw, 44px) var(--margem) 0;
 }
 
 .ficha dt {
-  color: var(--apoio);
+  color: var(--tinta-suave);
 }
 
 .ficha dd {
-  max-width: 28ch;
+  max-width: 24em;
   margin: 2px 0 0;
-  font-weight: 600;
+  font-weight: 560;
+  text-wrap: pretty;
 }
 
 .ficha a {
   color: inherit;
-  text-underline-offset: 0.25em;
+  text-decoration-color: var(--linha);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.35em;
 }
 
-.vitrine {
-  height: clamp(360px, 58vw, 860px);
+.ficha a:hover {
+  text-decoration-color: currentcolor;
 }
 
 .historia {
   display: grid;
-  gap: 40px clamp(28px, 4vw, 64px);
+  gap: clamp(32px, 4vw, 60px);
   padding: var(--respiro) var(--margem);
 }
 
+.historia section {
+  display: grid;
+  gap: 8px var(--vao);
+}
+
 .historia h2 {
-  font-size: 1.4rem;
-  font-weight: 720;
-  font-stretch: 114%;
-  letter-spacing: -0.015em;
+  font-size: 1.25rem;
+  letter-spacing: -0.02em;
+  line-height: 1.35;
 }
 
 .historia p {
-  max-width: 52ch;
-  margin-top: 12px;
-  font-size: 1.125rem;
+  max-width: 33em;
+  font-size: clamp(1.15rem, 1rem + 0.65vw, 1.5rem);
+  letter-spacing: -0.012em;
+  line-height: 1.42;
+  text-wrap: pretty;
+}
+
+.telas {
+  display: grid;
+  gap: var(--vao);
+  padding: 0 var(--margem);
+}
+
+.painel {
+  display: grid;
+  gap: 36px;
+  justify-items: center;
+  padding: clamp(24px, 5vw, 88px) clamp(20px, 5vw, 88px);
+}
+
+.painel > * {
+  width: 100%;
+}
+
+.painel .celular {
+  width: 68%;
+}
+
+.aviso {
+  color: var(--tinta-suave);
 }
 
 .decisoes {
   display: grid;
-  gap: 36px clamp(24px, 4vw, 64px);
+  gap: 28px var(--vao);
   padding: var(--respiro) var(--margem);
-  background: var(--gelo);
 }
 
 .stack {
-  max-width: 32ch;
-  margin-top: 20px;
+  max-width: 24em;
+  margin-top: 16px;
   color: var(--tinta-suave);
 }
 
 .decisoes ul {
   display: grid;
-  gap: 0 clamp(24px, 3vw, 48px);
+  gap: 0 var(--vao);
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .decisoes li {
-  padding: 24px 0 32px;
-  border-top: 1px solid var(--niquel);
+  padding: 20px 0 32px;
+  border-top: 1.5px solid var(--linha);
 }
 
 .decisoes h3 {
   font-size: 1.2rem;
-  font-weight: 700;
-  font-stretch: 110%;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.02em;
   line-height: 1.3;
 }
 
 .decisoes li p {
-  max-width: 48ch;
-  margin-top: 8px;
-}
-
-.telas {
-  padding: var(--respiro) var(--margem) 0;
-}
-
-.linha {
-  display: grid;
-  gap: 40px clamp(20px, 3vw, 48px);
-  margin-top: clamp(28px, 4vw, 56px);
-}
-
-.linha figure {
-  margin: 0;
-}
-
-.linha figcaption {
-  max-width: 44ch;
-  margin-top: 14px;
-  color: var(--tinta-suave);
-}
-
-.linha .celular {
-  width: 72%;
-}
-
-.aviso {
-  padding: clamp(40px, 5vw, 64px) var(--margem) var(--respiro);
-  color: var(--tinta-suave);
+  max-width: 32em;
+  margin-top: 6px;
+  text-wrap: pretty;
 }
 
 .proximo {
   display: grid;
-  gap: 6px;
-  padding: clamp(44px, 6vw, 88px) var(--margem);
-  background: var(--fundo);
-  color: var(--texto);
+  background: var(--estudio);
+  color: inherit;
   text-decoration: none;
 }
 
+.proximo p {
+  align-self: center;
+  padding: clamp(36px, 5vw, 72px) var(--margem);
+}
+
+.proximo span {
+  display: block;
+  color: var(--tinta-suave);
+}
+
 .proximo strong {
-  font-size: var(--t-gigante);
-  font-weight: 780;
-  font-stretch: 122%;
-  letter-spacing: -0.035em;
-  line-height: 1;
+  display: block;
+  margin-top: 6px;
+  font-size: clamp(2.4rem, 1.4rem + 3.6vw, 5rem);
+  font-weight: 600;
+  font-stretch: 88%;
+  letter-spacing: -0.045em;
+  line-height: 0.95;
 }
 
 .proximo:hover strong {
   text-decoration: underline;
-  text-decoration-thickness: 0.06em;
+  text-decoration-thickness: 0.05em;
   text-underline-offset: 0.12em;
 }
 
 @media (min-width: 620px) {
   .ficha {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
-/* Cada tela cresce conforme a proporção dela, e assim as duas ficam com a mesma altura. */
 @media (min-width: 760px) {
-  .linha {
+  /* Cada tela cresce conforme a proporção dela, e assim todas ficam com a mesma altura. */
+  .painel {
     display: flex;
+    gap: clamp(24px, 3.4vw, 64px);
+    justify-content: center;
   }
 
-  .linha figure,
-  .linha .celular {
+  .painel > *,
+  .painel .celular {
     flex: var(--proporcao) 1 0;
     width: auto;
     min-width: 0;
   }
+
+  .soCelular > .celular {
+    max-width: 300px;
+  }
+
+  .historia section {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .historia h2 {
+    grid-column: span 4;
+  }
+
+  .historia p {
+    grid-column: span 8;
+  }
+
+  .proximo {
+    grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  }
 }
 
 @media (min-width: 1000px) {
-  .ficha {
-    grid-template-columns: repeat(4, 1fr);
+  .abertura {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
-  .historia {
-    grid-template-columns: repeat(3, 1fr);
+  .nome {
+    grid-column: span 8;
+  }
+
+  .resumo {
+    grid-column: span 4;
+  }
+
+  .ficha {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 
   .decisoes {
-    grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
-  }
-
-  .decisoes ul {
-    grid-template-columns: repeat(2, 1fr);
-    align-content: start;
+    grid-template-columns: repeat(12, minmax(0, 1fr));
   }
 
   .lateral {
-    position: sticky;
-    top: 40px;
-    align-self: start;
+    grid-column: span 4;
+  }
+
+  .decisoes ul {
+    grid-column: span 8;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-content: start;
   }
 }

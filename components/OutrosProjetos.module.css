@@ -1,12 +1,11 @@
 .secao {
-  padding: var(--respiro) var(--margem);
-  background: var(--gelo);
+  padding: var(--respiro) var(--margem) 0;
 }
 
 .lista {
   display: grid;
-  gap: 44px clamp(20px, 2.2vw, 32px);
-  margin: clamp(28px, 4vw, 48px) 0 0;
+  gap: 44px var(--vao);
+  margin: clamp(28px, 3.4vw, 48px) 0 0;
   padding: 0;
   list-style: none;
 }
@@ -20,19 +19,20 @@
 .imagem {
   width: 100%;
   height: auto;
-  border-radius: 6px;
 }
 
 .nome {
-  margin: 20px 0 6px;
+  margin: 18px 0 4px;
   font-size: 1.25rem;
-  font-weight: 700;
-  font-stretch: 112%;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.02em;
+}
+
+.texto {
+  text-wrap: pretty;
 }
 
 .stack {
-  margin-top: 8px;
+  margin-top: 6px;
   color: var(--tinta-suave);
 }
 
@@ -40,9 +40,11 @@
   align-self: flex-start;
   margin-top: auto;
   padding: 14px 0 6px;
-  color: var(--azul);
-  font-weight: 600;
-  text-underline-offset: 0.25em;
+  color: inherit;
+  font-weight: 560;
+  text-decoration-color: var(--linha);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.35em;
 }
 
 .link::after {
@@ -52,26 +54,32 @@
 }
 
 .item:hover .link {
-  text-decoration-thickness: 2px;
+  text-decoration-color: currentcolor;
 }
 
 .extra {
-  margin-top: 48px;
+  margin-top: 44px;
 }
 
 .extra a {
-  color: var(--azul);
-  text-underline-offset: 0.25em;
+  color: inherit;
+  text-decoration-color: var(--linha);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.35em;
+}
+
+.extra a:hover {
+  text-decoration-color: currentcolor;
 }
 
 @media (min-width: 620px) {
   .lista {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
 @media (min-width: 1100px) {
   .lista {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
   }
 }

@@ -1,84 +1,27 @@
-.abertura {
-  display: flex;
-  flex-direction: column;
-  min-height: min(100svh, 940px);
-  padding-top: var(--altura-do-cabecalho);
-  background: var(--sonico);
-}
-
-.apresentacao {
-  display: grid;
-  gap: 24px;
-  align-content: center;
-  flex: 1;
-  padding: clamp(12px, 2svh, 48px) var(--margem) clamp(24px, 4svh, 52px);
-}
-
-.cargo {
-  font-size: var(--t-gigante);
-  font-weight: 780;
-  font-stretch: 122%;
-  letter-spacing: -0.035em;
-  line-height: 0.98;
-  text-wrap: balance;
-}
-
-/* "back-end" não quebra no hífen. */
-.cargo span {
-  white-space: nowrap;
-}
-
-.resumo {
-  max-width: 46ch;
-  font-size: var(--t-sub);
-  line-height: 1.4;
-  text-wrap: pretty;
-}
-
-.acoes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 24px;
-}
-
-.botao,
-.botaoClaro {
-  padding: 14px 22px;
-  border: 2px solid var(--tinta);
-  border-radius: 4px;
-  font-weight: 650;
-  text-decoration: none;
-}
-
-.botao {
-  background: var(--tinta);
-  color: #fff;
-}
-
-.botao:hover {
-  background: var(--azul);
-  border-color: var(--azul);
-}
-
-.botaoClaro {
-  color: inherit;
-}
-
-.botaoClaro:hover {
-  background: rgb(255 255 255 / 0.4);
-}
-
 .projetos {
+  padding: var(--respiro) var(--margem) 0;
+}
+
+.chamada {
+  max-width: 15em;
+  font-size: var(--t-chamada);
+  letter-spacing: -0.04em;
+  line-height: 1.02;
+}
+
+.grade {
   display: grid;
+  gap: clamp(52px, 6.4vw, 108px) var(--vao);
+  margin-top: clamp(32px, 4.4vw, 72px);
 }
 
 @media (min-width: 760px) {
-  .projetos {
-    grid-template-columns: 1fr 1fr;
+  .grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .projetos > :nth-child(-n + 2) {
+  .grade > :first-child,
+  .grade > :last-child {
     grid-column: 1 / -1;
   }
 }

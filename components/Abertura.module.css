@@ -1,0 +1,178 @@
+.abertura {
+  container-type: inline-size;
+  position: relative;
+}
+
+/* Fundo de estúdio: a luz fica atrás do rosto, como na foto original. O grão evita faixas no degradê. */
+.palco {
+  --retrato: min(48svh, 92cqw);
+
+  position: relative;
+  overflow: clip;
+  padding-top: calc(var(--altura-do-cabecalho) + 8px);
+  background: url("/grao.png"), radial-gradient(80% 60% at 56% 62%, var(--estudio-luz), var(--estudio) 58%, var(--estudio-sombra));
+}
+
+/* No celular e no iPad em pé, o nome ocupa a largura toda, em duas linhas. */
+.nome {
+  display: flex;
+  flex-direction: column;
+  padding-inline: var(--margem);
+  font-size: min((100cqw - 2 * var(--margem)) / 3.41, 34svh);
+  font-stretch: 88%;
+  letter-spacing: -0.05em;
+  line-height: 0.84;
+}
+
+.nome span {
+  margin-left: -0.045em;
+}
+
+.retrato {
+  position: relative;
+  left: 50%;
+  width: auto;
+  max-width: none;
+  height: var(--retrato);
+  margin-top: -5cqw;
+  translate: -49.3% 0;
+}
+
+.texto {
+  display: grid;
+  gap: 14px;
+  padding: 26px var(--margem) 0;
+}
+
+.cargo {
+  max-width: 15em;
+  font-size: clamp(1.45rem, 1.1rem + 1.6vw, 2.1rem);
+  font-weight: 560;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+
+/* "back-end" não quebra no hífen. */
+.cargo span {
+  white-space: nowrap;
+}
+
+.resumo {
+  max-width: 34em;
+  color: var(--tinta-suave);
+  text-wrap: pretty;
+}
+
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.acoes a {
+  padding: 13px 20px;
+  border: 1.5px solid var(--tinta);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+}
+
+.principal {
+  background: var(--tinta);
+  color: #fff;
+}
+
+.secundario {
+  color: inherit;
+}
+
+.principal:hover {
+  background: #fff;
+  color: var(--tinta);
+}
+
+.secundario:hover {
+  background: var(--tinta);
+  color: #fff;
+}
+
+@media (min-width: 1024px) {
+  .palco {
+    --retrato: min(82svh, 50cqw, 880px);
+    /* O que sobra ao lado do rosto define o corpo da letra: o nome sempre encosta no cabelo, em qualquer tela. */
+    --corpo: calc((100cqw - 2 * var(--margem) - 0.25 * var(--retrato)) / 5.9);
+
+    height: clamp(560px, 100svh, 1060px);
+    padding: 0;
+    background: url("/grao.png"), radial-gradient(52% 66% at 56% 44%, var(--estudio-luz), var(--estudio) 56%, var(--estudio-sombra));
+  }
+
+  .nome {
+    position: absolute;
+    right: var(--margem);
+    bottom: calc(var(--retrato) * 0.645);
+    left: var(--margem);
+    flex-direction: row;
+    justify-content: space-between;
+    padding: 0;
+    font-size: var(--corpo);
+    line-height: 1;
+  }
+
+  .nome span:last-child {
+    margin: 0 -0.02em 0 0;
+  }
+
+  .retrato {
+    position: absolute;
+    bottom: 0;
+    /* "Henrique" é mais largo que "Militão": o vão entre os dois fica um pouco à direita do meio. */
+    left: calc(50% + 0.442 * var(--corpo));
+    margin: 0;
+  }
+
+  .texto {
+    position: absolute;
+    bottom: clamp(28px, 5svh, 56px);
+    left: 0;
+    width: calc(var(--margem) + clamp(260px, 25.5cqw, 420px));
+    padding: 0 0 0 var(--margem);
+  }
+
+  .cargo {
+    font-size: clamp(1.4rem, 0.7rem + 1.25vw, 2.1rem);
+  }
+
+  .resumo {
+    font-size: clamp(0.98rem, 0.75rem + 0.36vw, 1.125rem);
+  }
+
+  .acoes {
+    flex-wrap: nowrap;
+  }
+
+  .acoes a {
+    padding: clamp(10px, 0.95vw, 14px) clamp(12px, 1.4vw, 21px);
+    font-size: clamp(0.92rem, 0.72rem + 0.32vw, 1.0625rem);
+    white-space: nowrap;
+  }
+}
+
+/* Ao descer a página, o nome afunda por trás do retrato. */
+@media (min-width: 1024px) and (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    .nome {
+      animation: afundar linear both;
+      animation-range: 0 100svh;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+@keyframes afundar {
+  to {
+    translate: 0 38svh;
+  }
+}
